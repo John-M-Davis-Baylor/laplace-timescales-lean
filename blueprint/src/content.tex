@@ -1,0 +1,305 @@
+\chapter{Conventions}
+
+This blueprint follows the Lean 4 formalization of J.~M.~Davis, I.~A.~Gravagne,
+B.~J.~Jackson, R.~J.~Marks~II and A.~A.~Ramos,
+\emph{The Laplace transform on time scales revisited},
+\emph{Journal of Mathematical Analysis and Applications} \textbf{332} (2007), 1291--1307,
+built on \texttt{timescales-lean/TimeScales} (\texttt{v0.5.0}). Where a printed statement
+fails, the Lean theorem states the corrected version.
+
+Assume $0\in\mathbb T$ and $0<d\le\mu(t)\le H$ on the unbounded unilateral grid,
+except where a right-dense point is explicitly considered. For a type II growth rate $c$,
+the strict exterior is $|1+dz|>1+dc$. Ordinary signals pair with the kernel at
+$\sigma(t)$; evaluation functionals act on the unshifted kernel.
+
+\chapter{The transform}
+
+\begin{theorem}[Weighted samples and the delta integral]
+\label{bp:cells}
+\lean{LaplaceRevisited.AFTS.theorem_1_1}
+\leanok
+For a type II signal the unilateral delta integral converges absolutely on the strict exterior and equals the weighted sample series.
+\end{theorem}
+\begin{proof}
+\leanok
+Partition the half-line at successive forward jumps. Each cell contributes one sample times its graininess and the shifted kernel. The uniform ratio bound gives absolute summability.
+\end{proof}
+
+\begin{theorem}[Analyticity, bounds and decay]
+\label{bp:properties}
+\lean{LaplaceRevisited.AFTS.theorem_1_2_analytic, LaplaceRevisited.AFTS.theorem_1_2_separated_bound, LaplaceRevisited.AFTS.theorem_1_2_at_infinity, LaplaceRevisited.AFTS.theorem_1_2_unbounded}
+\leanok
+The transform is analytic on the exterior, bounded on separated exteriors, and vanishes at infinity. Uniform boundedness on the entire exterior can fail.
+\end{theorem}
+\begin{proof}
+\uses{bp:cells}
+\leanok
+Use locally uniform convergence of the kernel series. On the integer scale the transform of the samples $2^n$ is $1/(z-1)$, unbounded as real $z$ decreases to one.
+\end{proof}
+
+\begin{theorem}[Initial and final values]
+\label{bp:values}
+\lean{LaplaceRevisited.AFTS.theorem_1_3_initial_of_convergence, LaplaceRevisited.AFTS.theorem_1_3_final_real, LaplaceRevisited.AFTS.theorem_1_3_final}
+\leanok
+The initial-value limit recovers the first sample. A time limit gives the final-value limit along the positive real axis and fixes the complex limit whenever that limit exists.
+\end{theorem}
+\begin{proof}
+\uses{bp:cells}
+\leanok
+At infinity separate the first term from the decaying tail. At positive frequencies tending to zero the telescoping kernel weights have total mass one and their mass on each finite prefix vanishes.
+\end{proof}
+
+\begin{theorem}[Finite rational inversion]
+\label{bp:inversion}
+\lean{LaplaceRevisited.AFTS.theorem_1_4_rational}
+\leanok
+The residue signal of a supplied strictly proper partial-fraction expansion has the prescribed transform on a sufficient common exterior.
+\end{theorem}
+\begin{proof}
+\uses{bp:cells}
+\leanok
+Extract each repeated-pole coefficient from the polynomial forward exponential. The coefficient recurrence gives successive inverse powers in transform space, including for nonregressive poles.
+\end{proof}
+
+\begin{theorem}[Uniqueness on the unilateral scale]
+\label{bp:unique}
+\lean{LaplaceRevisited.AFTS.theorem_1_5}
+\leanok
+Agreement throughout a nonempty common absolute-convergence domain determines every nonnegative sample, hence the signal delta-almost everywhere.
+\end{theorem}
+\begin{proof}
+\uses{bp:cells}
+\leanok
+Recover the initial sample from large frequencies and peel off one kernel factor. Iterate on each successive tail. This proof is independent of rational inversion.
+\end{proof}
+
+\begin{theorem}[Monomial, sine and matrix examples]
+\label{bp:examples}
+\lean{LaplaceRevisited.AFTS.example_1_1_quadratic, LaplaceRevisited.AFTS.Example23.example_1_2_transform, LaplaceRevisited.AFTS.MatrixExponential.resolvent, LaplaceRevisited.AFTS.MatrixExponential.triangular_transform}
+\leanok
+The quadratic Taylor monomial and sine-shadow formulas reproduce the scalar examples. The matrix exponential has transform $(zI-A)^{-1}$ on a sufficient exterior.
+\end{theorem}
+\begin{proof}
+\uses{bp:inversion}
+\leanok
+Use the delta derivative of the quadratic and the two double poles of the sine transform. For the matrix, transform the forward recurrence entrywise and solve the resolvent equation.
+\end{proof}
+
+\begin{theorem}[Theorem 1.4 with complex residues]
+\label{bp:residues}
+\lean{LaplaceRevisited.AFTS.exists_expansion, LaplaceRevisited.AFTS.theorem_1_4, LaplaceRevisited.AFTS.theorem_1_4_halfPlane, LaplaceRevisited.AFTS.theorem_1_4_typeII, LaplaceRevisited.AFTS.contour_inversion}
+\leanok
+Let $F=P/Q$ be strictly proper with regressive poles $z_i$ and let $c\ge1+|z_i|$. Then $\sum_i\operatorname{Res}_{z=z_i}e_z(t,0)F(z)$ is of type II with constant $c$ and has transform $F$ for $\operatorname{Re}z>c$. A circle in the region of convergence around all the poles gives the same function.
+\end{theorem}
+\begin{proof}
+\uses{bp:inversion}
+\leanok
+Split $F$ into partial fractions. On a small circle around a regressive pole the exponential is a polynomial in $z$, so each residue is one of its Taylor coefficients.
+\end{proof}
+
+\begin{theorem}[Figures 3 and 4]
+\label{bp:figures}
+\lean{LaplaceRevisited.AFTS.figure_3, LaplaceRevisited.AFTS.figure_4, LaplaceRevisited.AFTS.realSignal_transform, LaplaceRevisited.AFTS.scaleSignal_transform}
+\leanok
+Fix a delay $\tau$ and let $G$ range over the rational functions of Theorem 1.4. The Laplace transforms on $\mathbb R$ and $\mathbb T$, the map $\gamma$ taking $G(z)e^{-z\tau}$ to $G(z)e_{\ominus z}(\tau,0)$, and the map $\theta$ between the residue sums are bijections, and the square commutes. For $\tau=0$ the same holds for the functionals $a\delta_0+f$, where the vertical map fixes $\delta_0$ and acts as $\theta$ on $f$.
+\end{theorem}
+\begin{proof}
+\uses{bp:residues, bp:rationalconvolution}
+\leanok
+Each corner is parametrized by $G$. The exponentials never vanish and two rational functions that agree on a half plane are equal, so the transforms determine $G$. The transform formulas then make all four parametrizations injective. For functionals, letting $z\to\infty$ recovers $a$.
+\end{proof}
+
+\begin{theorem}[Supporting claims of Section 1]
+\label{bp:section1}
+\lean{LaplaceRevisited.AFTS.region_descriptions, LaplaceRevisited.AFTS.circleMinus_mem_hilgerCircle, LaplaceRevisited.AFTS.lemma_1_1, LaplaceRevisited.AFTS.exponential_decay, LaplaceRevisited.AFTS.kernel_mul_tendsto_zero, LaplaceRevisited.AFTS.theorem_1_2_deriv, LaplaceRevisited.AFTS.deltaMeasure_decomposition, LaplaceRevisited.AFTS.deltaMeasure_eq_zero_iff}
+\leanok
+These cover the region $D$, Lemma 1.1, the decay of $e_\lambda(t,0)$ for regressive $\lambda\in H_{\min}$, the formula for $F'$ in Theorem 1.2, and the decomposition of the $\Delta$-measure in Section 1.3.
+\end{theorem}
+\begin{proof}
+\uses{bp:cells, bp:properties}
+\leanok
+Compare the forward factors at $\mu(t)$ with those at the two graininess bounds. Differentiate the locally uniformly convergent series term by term.
+\end{proof}
+
+\chapter{Convolution}
+
+\begin{theorem}[Section 2 for rational transforms]
+\label{bp:rationalconvolution}
+\lean{LaplaceRevisited.AFTS.definition_2_1, LaplaceRevisited.AFTS.theorem_2_1, LaplaceRevisited.AFTS.convolution_typeII, LaplaceRevisited.AFTS.convolution_rational, LaplaceRevisited.AFTS.convolution_comm_rational, LaplaceRevisited.AFTS.convolution_assoc_rational}
+\leanok
+With delays defined by complex residues, the delay formula, the convolution theorem, and both convolution laws hold for strictly proper rational transforms with regressive poles. If $c_f\ne c_g$, then $f*g$ is of type II with constant $\max\{c_f,c_g\}$.
+\end{theorem}
+\begin{proof}
+\uses{bp:residues, bp:delay, bp:product, bp:laws, bp:unique}
+\leanok
+Rewrite each residue sum by partial fractions and use the results below. The growth estimate evaluates the integral of the two exponentials in closed form.
+\end{proof}
+
+\begin{theorem}[Causal delay at a forward jump]
+\label{bp:delay}
+\lean{LaplaceRevisited.AFTS.definition_2_1_unit_step, LaplaceRevisited.AFTS.definition_2_1_partial_fractions}
+\leanok
+The finite-fraction delay vanishes before activation and has transform equal to the original transform times the kernel at activation.
+\end{theorem}
+\begin{proof}
+\uses{bp:inversion}
+\leanok
+Split the kernel product at the activation point and apply the residue calculation on the tail grid. Telescoping proves the unit-step case.
+\end{proof}
+
+\begin{theorem}[Convolution product and convergence]
+\label{bp:product}
+\lean{LaplaceRevisited.AFTS.theorem_2_1_rational, LaplaceRevisited.AFTS.ConvolutionWitness.diverges}
+\leanok
+A type II left operand and a finite-fraction right operand satisfy the product formula on an exterior controlling the delayed columns.
+\end{theorem}
+\begin{proof}
+\uses{bp:delay, bp:cells}
+\leanok
+Bound the delayed columns uniformly in the activation point and interchange the absolutely convergent sums. On the grid with steps $1,3,3,\ldots$, the undelayed transforms can converge while the convolution diverges.
+\end{proof}
+
+\begin{theorem}[Elementary delays and Examples 2.2 and 2.3]
+\label{bp:delayexamples}
+\lean{LaplaceRevisited.AFTS.example_2_1_monomial, LaplaceRevisited.AFTS.example_2_1_exponential, LaplaceRevisited.AFTS.example_2_1_sine, LaplaceRevisited.AFTS.example_2_1_cosine, LaplaceRevisited.AFTS.example_2_1_sinh, LaplaceRevisited.AFTS.example_2_1_cosh, LaplaceRevisited.AFTS.example_2_2, LaplaceRevisited.AFTS.Example23.corrected, LaplaceRevisited.AFTS.Example23.corrected_trig}
+\leanok
+The elementary functions restart at activation under their regressivity hypotheses. Integration gives $F(z)/z$ on the input's own strict exterior. Example 2.3 requires a corrected inverse.
+\end{theorem}
+\begin{proof}
+\uses{bp:delay, bp:product}
+\leanok
+Evaluate the zero pole, the simple exponential poles and their signed pairs. Convolve with a step for the primitive. For Example 2.3 split the product into simple and double poles.
+\end{proof}
+
+\begin{theorem}[Commutativity and associativity]
+\label{bp:laws}
+\lean{LaplaceRevisited.AFTS.FractionExpansion.convolution_commutative, LaplaceRevisited.AFTS.FractionExpansion.convolution_associative}
+\leanok
+Finite strictly proper partial-fraction signals satisfy both convolution laws pointwise.
+\end{theorem}
+\begin{proof}
+\uses{bp:product, bp:unique}
+\leanok
+Represent products by partial fractions, compare their transforms on a common exterior and apply uniqueness.
+\end{proof}
+
+\chapter{The Dirac functional}
+
+\begin{theorem}[Origin evaluation and the Hilger pulse]
+\label{bp:atom}
+\lean{LaplaceRevisited.AFTS.originDelta_transform, LaplaceRevisited.AFTS.shiftedTest_recovers_origin_iff, LaplaceRevisited.AFTS.hilgerPulse_hasLaplace, LaplaceRevisited.AFTS.diracAt_shiftedKernel_of_rightDense}
+\leanok
+Origin evaluation on the original test has transform one. The normalized scattered pulse samples the shifted kernel. At a right-dense point the two kernel evaluations coincide.
+\end{theorem}
+\begin{proof}
+\leanok
+Evaluate the unshifted kernel at the origin. A scattered point has delta mass equal to its graininess; a unilateral shifted test misses the origin when the first jump is positive.
+\end{proof}
+
+\begin{theorem}[Two-sided convolution identity]
+\label{bp:unit}
+\lean{LaplaceRevisited.AFTS.ImpulseSignal.delta_convolve, LaplaceRevisited.AFTS.ImpulseSignal.convolve_delta}
+\leanok
+Adjoining the origin atom gives a two-sided identity for the finite-fraction convolution algebra.
+\end{theorem}
+\begin{proof}
+\uses{bp:atom, bp:laws}
+\leanok
+Expand the product into its atom, mixed and density terms; convolution with the pure unit atom preserves both components.
+\end{proof}
+
+\begin{theorem}[Weak derivatives]
+\label{bp:weak}
+\lean{LaplaceRevisited.AFTS.weakStep_tendsto, LaplaceRevisited.AFTS.weakOriginDerivative_transform}
+\leanok
+With zero left trace the weak step derivative is origin evaluation on decaying tests. The forward weak derivative of the atom has transform $z/(1+\mu(0)z)$.
+\end{theorem}
+\begin{proof}
+\uses{bp:atom}
+\leanok
+The step pairing telescopes to the endpoint term. Apply the negative forward derivative to the unshifted kernel to evaluate the impulse derivative.
+\end{proof}
+
+\begin{theorem}[Uniqueness of the impulse transform]
+\label{bp:dense}
+\lean{LaplaceRevisited.AFTS.FigureFour.pair_eq_origin, LaplaceRevisited.AFTS.FigureFour.scaleKernel_dense, LaplaceRevisited.AFTS.FigureFour.scaleKernel_unique, LaplaceRevisited.AFTS.FigureFour.integer_algebraic_nonunique}
+\leanok
+Transform one determines the origin atom among atoms plus type II densities and among continuous linear functionals on the product-topology test space.
+\end{theorem}
+\begin{proof}
+\uses{bp:atom, bp:unique}
+\leanok
+For densities, recover the atom by decay and then recover the signal. For continuous functionals, prove the kernel span dense by finite-coordinate separation. The unrestricted algebraic dual admits a counterexample.
+\end{proof}
+
+\chapter{Green functions}
+
+\begin{theorem}[Green column and shifted symmetry]
+\label{bp:jump}
+\lean{LaplaceRevisited.AFTS.Green.homogeneous_green_jump, LaplaceRevisited.AFTS.Green.shifted_symmetry}
+\leanok
+For nonresonant homogeneous separated boundary data the Green column has impulse of height $1/\mu(s)$ at $s$ and satisfies shifted symmetry.
+\end{theorem}
+\begin{proof}
+\leanok
+Join the two normalized boundary solutions. The weighted Wronskian normalizes the jump; the two branches give symmetry at the shifted arguments.
+\end{proof}
+
+\begin{theorem}[Forced equation and boundary lift]
+\label{bp:lift}
+\lean{LaplaceRevisited.AFTS.Green.integral_solves, LaplaceRevisited.AFTS.Green.lift_exists, LaplaceRevisited.AFTS.Green.lifted_green_solves, LaplaceRevisited.AFTS.Green.boundary_term, LaplaceRevisited.AFTS.Green.green_formula}
+\leanok
+The Green integral solves the forced equation with zero boundary data. For prescribed data add a lift and apply the integral to the residual forcing. The explicit lift is $-[A\,p(a)\psi(t)+B\,p(\sigma(b))\varphi(t)]/c$.
+\end{theorem}
+\begin{proof}
+\uses{bp:jump}
+\leanok
+Integrate the column identity against the shifted forcing. Subtract a function attaining the two prescribed boundary values and solve the resulting homogeneous-boundary problem.
+\end{proof}
+
+\chapter{Counterexamples behind the corrections}
+
+\begin{theorem}[The domain needs a strict gap at the lower graininess bound]
+\label{bp:cedomain}
+\lean{LaplaceRevisited.pointwise_gap, LaplaceRevisited.boundary_product, LaplaceRevisited.pointwise_absolute_diverges}
+\leanok
+There are step lengths in $(1,2]$ with infimum $1$, a signal of growth rate $1$ and the point $z=-3$ for which the strict inequality holds at every step, yet the transform does not converge absolutely.
+\end{theorem}
+\begin{proof}
+\leanok
+Take $\mu_n=1+2/(2(n+2)^2-3)$. The product of the ratios telescopes and stays above $1/2$, so the absolute terms do not tend to zero.
+\end{proof}
+
+\begin{theorem}[Hypotheses of the inversion theorem]
+\label{bp:ceinversion}
+\lean{LaplaceRevisited.AFTS.theorem_1_4_counterexample, LaplaceRevisited.AFTS.shadow_reverse_ambiguous}
+\leanok
+On $\mathbb Z$, dropping the nonregressive pole $-1$ of $1/(z(z+1))$ from the residue sum gives a function with a different transform. One transform can also be written with two different delays, and the two classical shadows differ.
+\end{theorem}
+\begin{proof}
+\uses{bp:residues}
+\leanok
+Compare the transforms at $z=2$. For the shadows, use $1/z^3$ with delay $0$ and with delay $1$.
+\end{proof}
+
+\begin{theorem}[Delays need a rational transform]
+\label{bp:cefactorial}
+\lean{LaplaceRevisited.AFTS.factorialSignal_transform}
+\leanok
+On $\mathbb Z$ the bounded function $1/t!$ has transform $we^w$ with $w=1/(1+z)$. Its only finite singularity is an essential one at $-1$, so a finite residue sum cannot define its delay.
+\end{theorem}
+\begin{proof}
+\leanok
+Sum the exponential series.
+\end{proof}
+
+\begin{theorem}[The value of Example 2.3 at the origin]
+\label{bp:ceexample}
+\lean{LaplaceRevisited.AFTS.Example23.origin_mismatch, LaplaceRevisited.AFTS.shiftedTest_loses_origin}
+\leanok
+For $\alpha=\beta=1$ the printed expression is $1/2$ at $t=0$, where the convolution is $0$. Also, at a right-scattered origin the shifted test $g^\sigma$ does not determine $g(0)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Evaluate at the origin.
+\end{proof}

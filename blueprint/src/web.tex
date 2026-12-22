@@ -1,0 +1,26 @@
+\documentclass{report}
+
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph]{blueprint}
+
+\input{macros/common}
+\input{macros/web}
+
+\home{https://john-m-davis-baylor.github.io/laplace-timescales-lean}
+\github{https://github.com/John-M-Davis-Baylor/laplace-timescales-lean}
+\dochome{https://john-m-davis-baylor.github.io/laplace-timescales-lean/docs}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{The Laplace Transform on Time Scales Revisited --- Lean 4 Blueprint}
+\author{John M. Davis}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}
