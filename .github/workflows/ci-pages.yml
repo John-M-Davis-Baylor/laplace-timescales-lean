@@ -23,6 +23,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Mathlib plus the TeX Live image exceed the default free space on the runner.
+      - name: Remove unused preinstalled software from the runner
+        if: github.event_name != 'pull_request'
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift
+          df -h /
+
       - uses: leanprover/lean-action@v1
 
       - name: Verify zero sorrys, standard axioms, and blueprint declarations
